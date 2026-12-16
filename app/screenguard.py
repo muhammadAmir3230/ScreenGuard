@@ -1,4 +1,4 @@
-"""
+﻿"""
 ScreenGuard live app (Windows): your laptop screen stays normal, while the audience sees it blurred.
 
 How it works
@@ -507,6 +507,9 @@ def main():
 
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
+    import signal
+    signal.signal(signal.SIGINT, lambda *_: app.quit())
+    _wake = QTimer(); _wake.timeout.connect(lambda: None); _wake.start(200)
     _sg = ScreenGuard(args)
     print("ScreenGuard running. Ctrl+Alt+P blur · Ctrl+Alt+M Meet window · Ctrl+Alt+H panic · Alt+hover reveal")
     sys.exit(app.exec())
